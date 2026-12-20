@@ -1,0 +1,11 @@
+# Teammates: append your own dependencies here and verify total install fits Render's 512 MB RAM limit.
+# TODO(verify): confirm a Python version (.python-version) for which every pinned package has wheels on Render.
+gradio==6.34.0
+plotly==7.2.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+lightgbm==4.7.0
+wandb==0.32.0
+country_converter==1.4
+python-dotenv==1.2.4
