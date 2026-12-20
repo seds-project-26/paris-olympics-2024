@@ -3,7 +3,7 @@ import functools
 
 import gradio as gr
 
-from ai_lab.common import feedback_row, model_dir_if_ready
+from ai_lab.common import feedback_row, model_dir_if_ready, not_trained_card
 
 TITLE = "Model 2 (rename)"
 
@@ -20,11 +20,10 @@ def load():
 
 def build_tab() -> None:
     """Build the Model 2 AI Lab sub-tab without loading weights at startup."""
-    gr.Markdown(f"### {TITLE}")
     if model_dir_if_ready("m2") is None:
-        gr.Markdown("Model not trained yet. Train and upload `m2-model` (`production`) to enable inference.")
+        gr.HTML(not_trained_card(TITLE, "m2"))
         return
 
     inf_id = gr.State("")
-    gr.Markdown("Model ready (loads lazily on first prediction). Replace with <= 6 inputs and prediction callback calling load().")
+    gr.HTML(f'<div class="paris-card"><span class="paris-card-kicker">AI Lab · M2</span><h3>{TITLE}</h3><p>Model ready (loads lazily on first prediction).</p></div>')
     feedback_row("m2", inf_id)
