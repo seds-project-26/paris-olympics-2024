@@ -27,7 +27,7 @@ with gr.Blocks(title="Paris 2024 Olympics Analytics & AI Lab") as demo:
 
 if __name__ == "__main__":
     demo.launch(
-        server_name="0.0.0.0",
+        server_name=os.environ.get("HOST", "localhost"),
         server_port=int(os.environ.get("PORT", 7860)),
         theme=gr.themes.Soft(),
         footer_links=["gradio"],
