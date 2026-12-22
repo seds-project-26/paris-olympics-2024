@@ -1,0 +1,6 @@
+brand,category,age_min,age_max,sport_families,interests,performance_weight
+DemoStride,sportswear,18,30,endurance;ball,fashion;music,0.6
+DemoWave,swimwear,18,32,aquatics;urban,travel;outdoors,0.4
+DemoPixel,tech,18,28,urban;racket,gaming;screen;music,0.3
+DemoFuel,nutrition,20,35,combat;strength_skill;endurance,food,0.8
+DemoChrono,watches,25,50,precision;racket,travel;reading,0.9
