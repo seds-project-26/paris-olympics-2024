@@ -26,6 +26,7 @@ def _is_populated(path: Path) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch dataset and model artifacts from W&B.")
     parser.add_argument("--force", action="store_true", help="Re-download even if cached locally.")
+    parser.add_argument("--dataset-alias", default=DATASET_ALIAS, help="Alias of the dataset artifact to fetch.")
     args = parser.parse_args()
 
     entity, project = require_wandb_env()
@@ -36,7 +37,7 @@ def main() -> None:
 
     if args.force or not _is_populated(DATASET_DIR):
         DATASET_DIR.mkdir(parents=True, exist_ok=True)
-        ds_ref = f"{entity}/{project}/{DATASET_ARTIFACT}:{DATASET_ALIAS}"
+        ds_ref = f"{entity}/{project}/{DATASET_ARTIFACT}:{args.dataset_alias}"
         print(f"Fetching dataset {ds_ref} -> {DATASET_DIR}")
         api.artifact(ds_ref).download(root=str(DATASET_DIR))
     else:
