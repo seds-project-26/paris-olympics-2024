@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from common import CONTINENT, load, load_athletes, parse_list
+from config import DATASET_DIR
 
 SPORTS = ["Basketball", "Handball", "Volleyball", "Football", "Water Polo"]
 NUMERIC = ["height", "age", "delegation_size", "num_coaches"]
@@ -90,7 +91,7 @@ def main(data_dir, out_dir, seed=42):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--data", default="data")
-    p.add_argument("--out", default="processed")
+    p.add_argument("--data", default=DATASET_DIR)
+    p.add_argument("--out", default=f"{DATASET_DIR}/processed")
     args = p.parse_args()
     main(args.data, args.out)
