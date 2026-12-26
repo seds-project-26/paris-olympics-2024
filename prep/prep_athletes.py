@@ -12,6 +12,8 @@ import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 from common import load, load_athletes, parse_list
+from config import DATASET_DIR
+
 
 FAMILIES = {
     "aquatics": ["Swimming", "Marathon Swimming", "Diving", "Artistic Swimming", "Water Polo"],
@@ -141,8 +143,8 @@ def main(data_dir, out_dir, brands_path):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--data", default="data")
-    p.add_argument("--out", default="processed")
-    p.add_argument("--brands", default="brands.csv")
+    p.add_argument("--data", default=DATASET_DIR)
+    p.add_argument("--out", default=f"{DATASET_DIR}/processed")
+    p.add_argument("--brands", default=f"{DATASET_DIR}/brands.csv")
     args = p.parse_args()
     main(args.data, args.out, args.brands)

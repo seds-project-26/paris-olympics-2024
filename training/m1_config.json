@@ -1,0 +1,58 @@
+{
+  "feature_set": "base",
+  "use_prior_winrate": false,
+  "use_sport_height": false,
+  "n_features": 10,
+  "cv_comparison": [
+    {
+      "feature_set": "base",
+      "use_prior_winrate": false,
+      "use_sport_height": false,
+      "n_features": 10,
+      "mean_val_log_loss": 0.6833727148582179,
+      "std_val_log_loss": 0.2125239936793169,
+      "se_val_log_loss": 0.09504361934333765,
+      "mean_val_accuracy": 0.6525974025974025
+    },
+    {
+      "feature_set": "prior",
+      "use_prior_winrate": true,
+      "use_sport_height": false,
+      "n_features": 11,
+      "mean_val_log_loss": 0.6751170661391047,
+      "std_val_log_loss": 0.2185023657363669,
+      "se_val_log_loss": 0.09771722860620745,
+      "mean_val_accuracy": 0.6820717377860236
+    },
+    {
+      "feature_set": "sport_height",
+      "use_prior_winrate": false,
+      "use_sport_height": true,
+      "n_features": 15,
+      "mean_val_log_loss": 0.7024299835546035,
+      "std_val_log_loss": 0.25998926549886714,
+      "se_val_log_loss": 0.11627073421514153,
+      "mean_val_accuracy": 0.6575757575757575
+    },
+    {
+      "feature_set": "both",
+      "use_prior_winrate": true,
+      "use_sport_height": true,
+      "n_features": 16,
+      "mean_val_log_loss": 0.6949247407063153,
+      "std_val_log_loss": 0.2679462183678636,
+      "se_val_log_loss": 0.11982919171690914,
+      "mean_val_accuracy": 0.6757823129251701
+    }
+  ],
+  "sweep_id": "fvrjrgko",
+  "best_run_id": "rs76yw30",
+  "best_params": {
+    "penalty": "none",
+    "alpha": 0.6950427043410417,
+    "l1_ratio": 0.5002025343336034,
+    "learning_rate": "invscaling",
+    "eta0": 0.021157054333913686,
+    "epochs": 120
+  }
+}
