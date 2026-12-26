@@ -36,7 +36,7 @@ python app.py
 ## Models
 | Model | Problem | Data | Metrics | W&B run link |
 | --- | --- | --- | --- | --- |
-| `m1` | TODO | TODO | TODO | TODO |
+| `m1` | Team-sport match winner (SGD logistic regression, 5 sports) | `dataset` (`matches.csv`, 307 matches) | Test: 67.9% acc / 0.6309 log loss (56 matches) | https://forge.coreweave.com/wandb/seds-project-26/seds-project-26/runs/g2xh24uu |
 | `m2` | TODO | TODO | TODO | TODO |
 | `m3` | TODO | TODO | TODO | TODO |
 | `m4` | TODO | TODO | TODO | TODO |
@@ -52,7 +52,7 @@ python app.py
 - **Competition Venues:** Paris 2024 competition sites, published via **data.gouv.fr** under **Licence Ouverte 2.0** (attribution required).
 
 ## Team
-- **M1:** TODO (App shell, filters, monitoring, W&B setup, Model 1)
+- **M1:** App shell, filters, monitoring, W&B setup, Model 1 (Match Winner)
 - **M2:** TODO (Training helpers, feature pipelines, AI Lab UI helpers, Model 2)
 - **M3:** TODO (Medals & continents prep, Overview & Global tabs, Model 3)
 - **M4:** TODO (Athletes & schedule prep, Athletes & Arena tabs, Model 4)
