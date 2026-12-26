@@ -15,7 +15,7 @@ ASSETS_DIR = Path("assets")
 WANDB_ENTITY = os.environ.get("WANDB_ENTITY")
 WANDB_PROJECT = os.environ.get("WANDB_PROJECT")
 
-DATASET_ARTIFACT = "paris2024-raw"
+DATASET_ARTIFACT = "dataset"
 DATASET_ARTIFACT_TYPE = "dataset"
 DATASET_ALIAS = "latest"
 MODEL_ALIAS = "production"
