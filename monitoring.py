@@ -1,9 +1,13 @@
 # Owner: M1 | Provides: log_inference(...) and log_feedback(...) to W&B without raising.
 import atexit
+import logging
 import os
+import signal
+import sys
 import threading
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from numbers import Number
 from typing import Any
 
@@ -23,7 +27,10 @@ _TABLE_COLUMNS = [
     "feedback",
 ]
 
+_log = logging.getLogger(__name__)
 _lock = threading.Lock()
+# All W&B work runs here, so a request never waits for it. One worker keeps order.
+_pool = ThreadPoolExecutor(max_workers=1)
 _run: Any = None
 _buffer: list[dict[str, Any]] = []
 _pred_counts: dict[tuple[str, str], int] = {}
@@ -43,6 +50,10 @@ def _get_run():
         init_kwargs: dict[str, Any] = {
             "job_type": "inference",
             "group": "production",
+            # Lighter run for a small instance.
+            "settings": wandb.Settings(
+                console="off", x_disable_stats=True, init_timeout=60
+            ),
         }
         if WANDB_ENTITY:
             init_kwargs["entity"] = WANDB_ENTITY
@@ -98,10 +109,14 @@ def _on_exit() -> None:
             if _run is not None:
                 _run.finish()
     except Exception:
-        pass
+        _log.exception("W&B flush on exit failed")
 
 
 atexit.register(_on_exit)
+
+# Render stops the service with SIGTERM, which skips atexit unless we exit cleanly.
+if threading.current_thread() is threading.main_thread():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 
 
 def log_inference(
@@ -113,15 +128,35 @@ def log_inference(
 ) -> str:
     """Log one inference call to W&B lazily and return its uuid4 hex inference_id."""
     inference_id = uuid.uuid4().hex
-    if not _is_enabled():
-        return inference_id
+    if _is_enabled():
+        try:
+            _pool.submit(
+                _record_inference,
+                inference_id,
+                model,
+                dict(inputs),
+                prediction,
+                confidence,
+                latency_ms,
+            )
+        except Exception:
+            _log.exception("Could not queue inference log")
+    return inference_id
 
+
+def _record_inference(
+    inference_id: str,
+    model: str,
+    inputs: dict[str, Any],
+    prediction: Any,
+    confidence: float | None,
+    latency_ms: float,
+) -> None:
     try:
         with _lock:
             run = _get_run()
             if run is None:
-                return inference_id
-
+                return
             pred_key = (model, str(prediction))
             _pred_counts[pred_key] = _pred_counts.get(pred_key, 0) + 1
 
@@ -137,7 +172,7 @@ def log_inference(
                 {
                     "inference_id": inference_id,
                     "model": model,
-                    "inputs": dict(inputs),
+                    "inputs": inputs,
                     "prediction": prediction,
                     "confidence": confidence,
                     "latency_ms": float(latency_ms),
@@ -148,16 +183,19 @@ def log_inference(
             if len(_buffer) >= _FLUSH_EVERY:
                 _flush_locked()
     except Exception:
-        pass
-
-    return inference_id
+        _log.exception("W&B inference logging failed")
 
 
 def log_feedback(model: str, inference_id: str, thumbs_up: bool) -> None:
     """Record user thumbs-up/down feedback for an inference_id without raising."""
-    if not _is_enabled():
-        return
+    if _is_enabled():
+        try:
+            _pool.submit(_record_feedback, model, inference_id, thumbs_up)
+        except Exception:
+            _log.exception("Could not queue feedback log")
 
+
+def _record_feedback(model: str, inference_id: str, thumbs_up: bool) -> None:
     try:
         with _lock:
             for row in _buffer:
@@ -168,4 +206,4 @@ def log_feedback(model: str, inference_id: str, thumbs_up: bool) -> None:
             if run is not None:
                 run.log({f"{model}/feedback_up": 1.0 if thumbs_up else 0.0})
     except Exception:
-        pass
+        _log.exception("W&B feedback logging failed")
