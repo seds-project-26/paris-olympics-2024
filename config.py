@@ -29,9 +29,9 @@ MODEL_ARTIFACTS = {
 }
 
 # Format verified in W&B docs: wandb-registry-{REGISTRY_NAME}/{COLLECTION_NAME}
-# TODO(verify): M1 creates registry and collections in the W&B UI and replaces placeholders below.
+# TODO(verify): M2-M4 replace remaining collection placeholders below.
 MODEL_REGISTRY_TARGETS = {
-    "m1": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M1>",
+    "m1": "wandb-registry-model/paris2024-match-winner",
     "m2": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M2>",
     "m3": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M3>",
     "m4": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M4>",
