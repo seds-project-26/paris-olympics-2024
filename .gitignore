@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 assets/dataset/
 docs/
+prep/data/
+prep/processed/
