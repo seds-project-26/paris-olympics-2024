@@ -32,9 +32,9 @@ MODEL_ARTIFACTS = {
 # TODO(verify): M2-M4 replace remaining collection placeholders below.
 MODEL_REGISTRY_TARGETS = {
     "m1": "wandb-registry-model/paris2024-match-winner",
-    "m2": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M2>",
-    "m3": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M3>",
-    "m4": "wandb-registry-<REGISTRY_NAME>/<COLLECTION_M4>",
+    "m2": "wandb-registry-model/paris2024-athlete-segmentation",
+    "m3": "wandb-registry-model/<COLLECTION_M3>",
+    "m4": "wandb-registry-model/<COLLECTION_M4>",
 }
 
 
