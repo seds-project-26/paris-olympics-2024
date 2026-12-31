@@ -8,11 +8,11 @@ Multi-tab **Gradio 6** application exploring the **Paris 2024 Summer Olympics** 
 - **AI Lab:** Two lazily loaded tabular models (`Match Winner` and `Athlete Sponsor Match`) with feature explanations and live W&B inference/feedback monitoring.
 
 ## Live app link
-[[RENDER_APP_URL]]
+https://paris-olympics-2024.onrender.com/
 
 ## W&B project link
-- **Project:** [[WANDB_PROJECT_URL]]
-- **Model Registry:** [[WANDB_REGISTRY_URL]]
+- **Project:** https://forge.coreweave.com/wandb/seds-project-26/seds-project-26
+- **Model Registry:** https://forge.coreweave.com/wandb/seds-project-26/seds-project-26/artifacts/
 
 ## Workflow
 - Every teammate works on a feature branch and opens a Pull Request (PR) targeting `main`.
@@ -61,6 +61,6 @@ WANDB_MODE=disabled python app.py
 
 ## Team
 - **M1:** App shell, design system, global filters, W&B setup & monitoring, Model 1 (Match Winner)
-- **M2:** Training helpers, feature pipelines, AI Lab shared helpers, athlete prep, Model 2 (Athlete Sponsor Match)
+- **M2:** Training helpers, feature pipelines, AI Lab shared helpers, athlete prep.
 - **M3:** Medals & continents preprocessing, Overview & Global analytic tabs
-- **M4:** Athletes & schedule preprocessing, Athletes & Arena analytic tabs, static assets
+- **M4:** Athletes & schedule preprocessing, Athletes & Arena analytic tabs, static assets, Model 2 (Athlete Sponsor Match)
