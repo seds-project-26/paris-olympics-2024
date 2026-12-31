@@ -20,21 +20,15 @@ DATASET_ARTIFACT_TYPE = "dataset"
 DATASET_ALIAS = "latest"
 MODEL_ALIAS = "production"
 
-# Note: model artifact names will be renamed after ideas are chosen.
 MODEL_ARTIFACTS = {
     "m1": "m1-model",
     "m2": "m2-model",
-    "m3": "m3-model",
-    "m4": "m4-model",
 }
 
 # Format verified in W&B docs: wandb-registry-{REGISTRY_NAME}/{COLLECTION_NAME}
-# TODO(verify): M2-M4 replace remaining collection placeholders below.
 MODEL_REGISTRY_TARGETS = {
     "m1": "wandb-registry-model/paris2024-match-winner",
     "m2": "wandb-registry-model/paris2024-athlete-segmentation",
-    "m3": "wandb-registry-model/<COLLECTION_M3>",
-    "m4": "wandb-registry-model/<COLLECTION_M4>",
 }
 
 

@@ -1,11 +1,11 @@
 brand,category,age_min,age_max,sport_families,interests,performance_weight
-DemoStride,sportswear,18,30,endurance;ball,fashion;music,0.6
-DemoWave,swimwear,18,32,aquatics;urban,travel;outdoors,0.4
-DemoPixel,tech,18,28,urban;racket,gaming;screen;music,0.3
-DemoFuel,nutrition,20,35,combat;strength_skill;endurance,food,0.8
-DemoChrono,watches,25,50,precision;racket,travel;reading,0.9
-DemoHydra,sports drink,18,35,aquatics;endurance;ball,outdoors;music,0.7
-DemoShield,protective gear,18,35,combat;urban,gaming;screen,0.5
-DemoFocus,eyewear,18,70,precision;endurance;aquatics,reading;outdoors,0.6
-DemoBank,banking,21,70,ball;precision;strength_skill,travel;reading,0.9
-DemoGlow,cosmetics,18,40,strength_skill;aquatics;racket,fashion;music;screen,0.4
+Veloce Athletics,sportswear,18,30,endurance;ball,fashion;music,0.6
+Maris Swim,swimwear,18,32,aquatics;urban,travel;outdoors,0.4
+PulseGrid Tech,tech,18,28,urban;racket,gaming;screen;music,0.3
+VitalCore Nutrition,nutrition,20,35,combat;strength_skill;endurance,food,0.8
+Aurelia Horology,watches,25,50,precision;racket,travel;reading,0.9
+AquaPure,sports drink,18,35,aquatics;endurance;ball,outdoors;music,0.7
+Bastion Gear,protective gear,18,35,combat;urban,gaming;screen,0.5
+Solstice Optics,eyewear,18,70,precision;endurance;aquatics,reading;outdoors,0.6
+Meridian Capital,banking,21,70,ball;precision;strength_skill,travel;reading,0.9
+Lumiere Care,cosmetics,18,40,strength_skill;aquatics;racket,fashion;music;screen,0.4

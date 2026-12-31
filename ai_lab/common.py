@@ -34,34 +34,66 @@ def confidence_label(p: float | None) -> str:
     return f"Confidence: {p:.1%}"
 
 
-def explanation_bar(names: list[str], values: list[float]) -> go.Figure:
+def explanation_bar(
+    names: list[str],
+    values: list[float],
+    as_percent: bool = False,
+) -> go.Figure:
     """Render a horizontal feature-importance / explanation bar chart."""
-    colors = ["#0081C8" if v >= 0 else "#EE334E" for v in values]
+    x_vals = [float(v) * 100.0 for v in values] if as_percent else [float(v) for v in values]
+    colors = ["#0081C8" if v >= 0 else "#EE334E" for v in x_vals]
+    labels = [f"{v:.0f}%" for v in x_vals] if as_percent else [f"{v:+.2f}" for v in x_vals]
+
     fig = go.Figure(
-        data=[go.Bar(x=values, y=names, orientation="h", marker_color=colors)]
+        data=[
+            go.Bar(
+                x=x_vals,
+                y=names,
+                orientation="h",
+                marker_color=colors,
+                text=labels,
+                textposition="outside",
+                cliponaxis=False,
+                hovertemplate=(
+                    "%{y}: %{x:.1f}%<extra></extra>"
+                    if as_percent
+                    else "%{y}: %{x:+.3f}<extra></extra>"
+                ),
+            )
+        ]
     )
     fig.update_layout(
-        title="Feature Contributions",
-        font=dict(family="Olympic Sans, sans-serif", color="#111827"),
+        title=dict(text="Feature Contributions", x=0.01, xanchor="left", font=dict(size=15)),
+        font=dict(family="Olympic Sans, sans-serif", color="#111827", size=12),
         paper_bgcolor="#ffffff",
         plot_bgcolor="#f9fafb",
-        margin=dict(t=40, b=20, l=20, r=20),
+        height=max(240, 44 * max(len(names), 1) + 95),
+        margin=dict(t=48, b=28, l=16, r=48),
     )
+    fig.update_yaxes(automargin=True, ticksuffix="  ")
+    if as_percent:
+        top = max(max(x_vals, default=0.0) * 1.22, 15.0)
+        fig.update_xaxes(range=[0, min(top, 108.0)], ticksuffix="%", gridcolor="#e5e7eb", zeroline=True, zerolinecolor="#9ca3af")
+    else:
+        lo = min(min(x_vals, default=0.0), 0.0)
+        hi = max(max(x_vals, default=0.0), 0.0)
+        pad = max((hi - lo) * 0.22, 0.1)
+        fig.update_xaxes(range=[lo - (pad if lo < 0 else 0.05), hi + (pad if hi > 0 else 0.05)], gridcolor="#e5e7eb", zeroline=True, zerolinecolor="#9ca3af")
     return fig
 
 
 def feedback_row(model_name: str, inference_id) -> tuple[gr.Button, gr.Button, gr.Markdown]:
-    """Render thumbs up/down buttons wired to monitoring.log_feedback."""
-    with gr.Row():
-        up_btn = gr.Button("Helpful", size="sm", variant="primary")
-        down_btn = gr.Button("Not helpful", size="sm", variant="secondary")
-        status = gr.Markdown("")
+    """Render neutral, compact thumbs up/down buttons wired to monitoring.log_feedback."""
+    with gr.Row(elem_classes=["ailab-feedback-row"]):
+        up_btn = gr.Button("Helpful", size="sm", variant="secondary", scale=0, min_width=120)
+        down_btn = gr.Button("Not helpful", size="sm", variant="secondary", scale=0, min_width=120)
+        status = gr.Markdown("", elem_classes=["ailab-feedback-status"], scale=1)
 
     def _submit(inf_id: str, thumbs_up: bool) -> str:
         if not inf_id:
             return "Run a prediction first."
         monitoring.log_feedback(model=model_name, inference_id=inf_id, thumbs_up=thumbs_up)
-        return "Feedback recorded."
+        return "Recorded as helpful." if thumbs_up else "Feedback recorded — thanks."
 
     up_btn.click(
         fn=lambda inf_id: _submit(inf_id, True),
