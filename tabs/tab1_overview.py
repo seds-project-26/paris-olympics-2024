@@ -94,7 +94,7 @@ def _entries() -> pd.DataFrame:
     """One row per athlete x discipline x event (code, country_code, discipline, event).
 
     'athletes' has no discipline column, so the Sport filter needs this table. Uses the
-    canonical athlete_disc once M4 fills it, and the raw 'disciplines' text until then.
+    canonical athlete_disc table, falling back to raw 'disciplines' text if empty.
     """
     tables = data.get_data()
     athlete_disc = tables["athlete_disc"]

@@ -293,27 +293,8 @@ button#reset-filters-btn:hover {
 .paris-hero-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 12px;
-}
-.paris-hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #111827;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 9999px;
-}
-.paris-hero-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: #d6c278;
 }
 .paris-hero-title {
     font-family: 'Olympic Headline', sans-serif !important;
@@ -645,6 +626,148 @@ button#reset-filters-btn:hover {
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
+
+/* AI Lab Form Groups, Result Cards & Feedback */
+.ailab-section-group {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    padding: 14px 18px 16px 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+    margin-top: 8px !important;
+}
+.ailab-section-group .block,
+.ailab-section-group .form,
+.ailab-section-group .styler {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+.ailab-section-group > .block {
+    padding: 0 !important;
+}
+.ailab-section-title {
+    font-family: 'Olympic Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0081c8;
+    margin-bottom: 4px;
+}
+#paris-ailab-tabs input[type="number"] {
+    border: 1px solid #d1d5db !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+}
+#paris-ailab-tabs .ailab-section-group .wrap:has(.wrap-inner),
+#paris-ailab-tabs .ailab-section-group fieldset .wrap {
+    border: 1px solid #d1d5db !important;
+    border-radius: 10px !important;
+}
+.m2-result-card .m2-cluster-title {
+    font-family: 'Olympic Headline', sans-serif;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #111827;
+    margin: 2px 0 8px 0;
+}
+.m2-fit-note {
+    font-size: 13px !important;
+    color: #4b5563 !important;
+}
+.m2-sponsor-heading {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4b5563;
+    margin: 18px 0 10px 0;
+}
+.m2-sponsor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.m2-sponsor-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+.m2-sponsor-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.m2-sponsor-rank {
+    font-family: 'Olympic Headline', sans-serif;
+    font-size: 20px;
+    color: #0081c8;
+    min-width: 26px;
+}
+.m2-sponsor-name {
+    font-family: 'Olympic Headline', sans-serif;
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: #111827;
+}
+.m2-sponsor-meta {
+    font-size: 13px;
+    color: #4b5563;
+    margin-top: 2px;
+}
+.m2-sponsor-score {
+    text-align: right;
+    min-width: 64px;
+}
+.m2-sponsor-score strong {
+    display: block;
+    font-family: 'Olympic Headline', sans-serif;
+    font-size: 26px;
+    line-height: 1.0;
+    color: #0081c8;
+}
+.m2-sponsor-score span {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+.m2-empty-match {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #fef9e7;
+    border: 1px solid #eadba5;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #8a6d1b;
+}
+.m2-disclaimer {
+    margin-top: 12px !important;
+    font-size: 12px !important;
+    color: #6b7280 !important;
+    font-style: italic;
+}
+.ailab-feedback-row {
+    align-items: center !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+}
+.ailab-feedback-status p {
+    margin: 0 !important;
+    font-size: 13px;
+    color: #4b5563;
+}
 """
 
 _OLYMPIC_RINGS_SVG = """
@@ -661,7 +784,6 @@ _HERO_HTML = f"""
 <div class="paris-hero">
   <div class="paris-hero-top">
     {_OLYMPIC_RINGS_SVG}
-    <div class="paris-hero-badge"><span class="paris-hero-dot"></span>Paris 2024</div>
   </div>
   <div>
     <h1 class="paris-hero-title">Olympic Games Paris 2024</h1>

@@ -10,7 +10,6 @@ from prep.continents import add_continent
 from prep.medals import dedupe_medals
 from prep.schedule import clean_schedule
 
-# TODO(verify): confirm exact medal_type strings against medallists.csv.
 MEDAL_TYPES = ["Gold Medal", "Silver Medal", "Bronze Medal"]
 
 
@@ -22,7 +21,7 @@ def _read_csv(path: Path) -> pd.DataFrame:
 def get_data() -> dict[str, pd.DataFrame]:
     """Load CSVs from DATASET_DIR once, run prep/* functions, and return canonical tables.
 
-    Guaranteed keys (stubs may pass through raw columns until prep/* owners implement):
+    Guaranteed keys:
     - "athletes": one row per athlete (code, name, gender, country_code, height_cm,
       weight_kg, age at 2024-07-26, disc_list, coach, + raw text columns)
     - "athlete_disc": athletes exploded on disc_list, column "discipline"
@@ -79,7 +78,6 @@ def apply_filters(
     - nocs -> country_code (and nocs.code)
     - sports -> discipline (sport == discipline)
     - medal_types -> medal_type, applied ONLY to 'medals'
-      (TODO(verify): team confirms medal_types applies only to 'medals').
     """
     filtered = dict(data)
     noc_set = set(nocs or [])

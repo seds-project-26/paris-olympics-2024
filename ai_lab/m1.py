@@ -7,7 +7,6 @@ import time
 import gradio as gr
 import joblib
 import pandas as pd
-import plotly.graph_objects as go
 
 import data
 import monitoring
@@ -77,28 +76,6 @@ def _team_label(teams: pd.DataFrame, team_code: str, names: dict[str, str]) -> s
     return team_code
 
 
-def _empty_explanation(message: str = "Run a prediction to see feature contributions.") -> go.Figure:
-    fig = go.Figure()
-    fig.update_layout(
-        title="Feature Contributions",
-        paper_bgcolor="#ffffff",
-        plot_bgcolor="#f9fafb",
-        margin=dict(t=40, b=20, l=20, r=20),
-    )
-    fig.update_xaxes(visible=False)
-    fig.update_yaxes(visible=False)
-    fig.add_annotation(
-        text=message,
-        x=0.5,
-        y=0.5,
-        xref="paper",
-        yref="paper",
-        showarrow=False,
-        font=dict(size=13, color="#4b5563"),
-    )
-    return fig
-
-
 def _update_teams(sport: str, gender: str):
     choices = _team_choices(sport, gender)
     val_a = choices[0][1] if len(choices) > 0 else None
@@ -113,19 +90,23 @@ def _predict(sport: str, gender: str, team_a: str | None, team_b: str | None, pr
     if not team_a or not team_b:
         return (
             '<div class="paris-card"><p>Please select both Team A and Team B.</p></div>',
-            _empty_explanation("Select two teams first."),
+            gr.update(value=None, visible=False),
             prev_inf_id,
         )
     if team_a == team_b:
         return (
             '<div class="paris-card"><p><strong>Team A and Team B must be different.</strong> Please pick two distinct delegations.</p></div>',
-            _empty_explanation("Team A and Team B cannot be the same team."),
+            gr.update(value=None, visible=False),
             prev_inf_id,
         )
 
     bundle = load()
     if bundle is None:
-        return not_trained_card(TITLE, "m1"), _empty_explanation("Model not trained yet."), prev_inf_id
+        return (
+            not_trained_card(TITLE, "m1"),
+            gr.update(value=None, visible=False),
+            prev_inf_id,
+        )
 
     teams = bundle["teams"]
     pipeline = bundle["pipeline"]
@@ -157,7 +138,7 @@ def _predict(sport: str, gender: str, team_a: str | None, team_b: str | None, pr
         nz = list(zip(feat_names, contribs.tolist()))
     nz.sort(key=lambda item: abs(item[1]))
     exp_fig = explanation_bar([n for n, _ in nz], [v for _, v in nz])
-    exp_fig.update_layout(title="Log-Odds Contributions (+ favors Team A, − favors Team B)")
+    exp_fig.update_layout(title=dict(text="Log-Odds (+ Team A / − Team B)", x=0.01, xanchor="left", font=dict(size=15)))
 
     log_inputs = {
         "sport": sport,
@@ -189,7 +170,7 @@ def _predict(sport: str, gender: str, team_a: str | None, team_b: str | None, pr
       </div>
     </div>
     """
-    return result_html, exp_fig, inf_id
+    return result_html, gr.update(value=exp_fig, visible=True), inf_id
 
 
 def build_tab() -> None:
@@ -241,7 +222,7 @@ def build_tab() -> None:
 
     predict_btn = gr.Button("Predict Match Winner", variant="primary")
     result_card = gr.HTML()
-    explanation_plot = gr.Plot(show_label=False)
+    explanation_plot = gr.Plot(show_label=False, visible=False)
     inf_id = gr.State("")
     feedback_row("m1", inf_id)
 

@@ -57,5 +57,4 @@ def log_model(
     )
     artifact.add_dir(str(local_dir))
     logged = run.log_artifact(artifact, aliases=[MODEL_ALIAS])
-    # TODO(verify): test run.link_artifact(logged, ...) with live W&B registry/collection created by M1.
     run.link_artifact(artifact=logged, target_path=MODEL_REGISTRY_TARGETS[key])
